@@ -1,8 +1,14 @@
 import { registerRootComponent } from 'expo';
-
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClient } from './queryClient';
 import App from './App';
 
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
-registerRootComponent(App);
+function Root() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
+  );
+}
+
+registerRootComponent(Root);
